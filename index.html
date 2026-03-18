@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrom Tournament Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .content {
+            padding: 30px 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            background: white;
+            cursor: pointer;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .format-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .format-btn {
+            padding: 15px;
+            background: #f0f0f0;
+            border: 3px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .format-btn:hover {
+            border-color: #667eea;
+            background: #f5f5ff;
+        }
+
+        .format-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .player-list {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .player-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .remove-btn {
+            padding: 5px 10px;
+            background: #ff6b6b;
+            font-size: 0.9em;
+        }
+
+        .remove-btn:hover {
+            background: #cc5555;
+        }
+
+        .schedule {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .match-box {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .match-vs {
+            text-align: center;
+            margin: 5px 0;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .score-input {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .score-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .score-field label {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .score-field input {
+            padding: 8px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .leaderboard {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 30px 1fr 80px;
+            gap: 15px;
+            padding: 12px;
+            background: white;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            align-items: center;
+            border-left: 4px solid #667eea;
+        }
+
+        .leaderboard-row:nth-child(1) { border-left-color: #ffd700; }
+        .leaderboard-row:nth-child(2) { border-left-color: #c0c0c0; }
+        .leaderboard-row:nth-child(3) { border-left-color: #cd7f32; }
+
+        .rank {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #667eea;
+        }
+
+        .points {
+            font-weight: bold;
+            text-align: right;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .message.info {
+            background: #e3f2fd;
+            color: #1976d2;
+            border: 2px solid #1976d2;
+        }
+
+        .message.success {
+            background: #e8f5e9;
+            color: #388e3c;
+            border: 2px solid #388e3c;
+        }
+
+        .message.warning {
+            background: #fff3e0;
+            color: #f57c00;
+            border: 2px solid #f57c00;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .format-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .leaderboard-row {
+                grid-template-columns: 25px 1fr 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Carrom Tournament</h1>
+            <p>Auto-shuffle • Round Robin • Live Scoring</p>
+        </header>
+
+        <div class="content">
+            <!-- Registration Section -->
+            <div class="section">
+                <h2>📝 Player Registration</h2>
+                <div class="input-group">
+                    <input type="text" id="playerName" placeholder="Enter your name" onkeypress="if(event.key==='Enter') addPlayer()">
+                    <button onclick="addPlayer()">Add Player</button>
+                </div>
+                <div id="message"></div>
+                <div class="player-list" id="playerList"></div>
+            </div>
+
+            <!-- Format Selection -->
+            <div class="section" id="formatSection" style="display:none;">
+                <h2>🎮 Select Tournament Format</h2>
+                <div class="format-selector">
+                    <button class="format-btn" onclick="selectFormat('teams')">👥 Teams (2v2)</button>
+                    <button class="format-btn" onclick="selectFormat('singles')">🎲 Singles (1v1)</button>
+                </div>
+            </div>
+
+            <!-- Shuffle Section -->
+            <div class="section" id="shuffleSection" style="display:none;">
+                <h2>🔀 Tournament Setup</h2>
+                <button onclick="shuffleAndStart()" style="width:100%; padding:15px; font-size:1.1em;">🎲 Shuffle Players & Create Schedule</button>
+                <div id="shuffleMessage"></div>
+            </div>
+
+            <!-- Schedule Section -->
+            <div class="section" id="scheduleSection" style="display:none;">
+                <h2>📅 Match Schedule</h2>
+                <div class="schedule" id="schedule"></div>
+            </div>
+
+            <!-- Leaderboard Section -->
+            <div class="section" id="leaderboardSection" style="display:none;">
+                <h2>🏆 Current Standings</h2>
+                <div class="leaderboard" id="leaderboard"></div>
+                <button onclick="startFinals()" id="finalsBtn" style="width:100%; padding:15px; margin-top:20px; font-size:1.1em; display:none;">🎖️ Start Finals Tournament</button>
+            </div>
+
+            <!-- Finals Section -->
+            <div class="section" id="finalsSection" style="display:none;">
+                <h2>🎖️ Finals Tournament</h2>
+                <div class="button-group" id="finalsControls" style="margin-bottom:20px;">
+                    <button onclick="viewWinnersFinal()">👑 Winner's Final</button>
+                    <button onclick="viewLosersFinal()">😰 Loser's Final</button>
+                    <button onclick="viewThirdPlaceMatch()">🥉 3rd Place Match</button>
+                    <button onclick="checkForTiebreaker()" id="tiebreakBtn" style="display:none;">⚖️ Tiebreaker</button>
+                    <button onclick="viewFinalRankings()" style="background: #28a745;">✅ Final Rankings</button>
+                </div>
+                <div id="finalsContent"></div>
+            </div>
+
+            <!-- Final Rankings Section -->
+            <div class="section" id="finalRankingsSection" style="display:none;">
+                <h2>🏅 Final Rankings</h2>
+                <div id="finalRankings"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let players = [];
+        let matches = [];
+        let scores = {};
+        let teams = [];
+        let selectedFormat = null;
+
+        function addPlayer() {
+            const input = document.getElementById('playerName');
+            const name = input.value.trim();
+
+            if (!name) {
+                showMessage('Please enter a player name', 'warning');
+                return;
+            }
+
+            if (players.includes(name)) {
+                showMessage('Player already added!', 'warning');
+                return;
+            }
+
+            players.push(name);
+            input.value = '';
+            updatePlayerList();
+
+            if (players.length >= 2) {
+                document.getElementById('formatSection').style.display = 'block';
+            }
+
+            showMessage(`${name} added! (Total: ${players.length})`, 'success');
+        }
+
+        function updatePlayerList() {
+            const list = document.getElementById('playerList');
+            list.innerHTML = players.map((player, index) => `
+                <div class="player-item">
+                    <span>${index + 1}. ${player}</span>
+                    <button class="remove-btn" onclick="removePlayer(${index})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function removePlayer(index) {
+            players.splice(index, 1);
+            updatePlayerList();
+            if (players.length < 2) {
+                document.getElementById('formatSection').style.display = 'none';
+            }
+        }
+
+        function selectFormat(format) {
+            selectedFormat = format;
+            document.querySelectorAll('.format-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('shuffleSection').style.display = 'block';
+        }
+
+        function shuffleAndStart() {
+            if (!selectedFormat) {
+                showMessage('Please select a format first!', 'warning');
+                return;
+            }
+
+            matches = [];
+            scores = {};
+
+            if (selectedFormat === 'teams') {
+                generateTeamMatches();
+            } else {
+                generateSingleMatches();
+            }
+
+            document.getElementById('scheduleSection').style.display = 'block';
+            document.getElementById('leaderboardSection').style.display = 'block';
+            updateSchedule();
+            updateLeaderboard();
+
+            showMessage('Tournament created! Start entering match results.', 'success');
+        }
+
+        function generateTeamMatches() {
+            const shuffled = [...players].sort(() => Math.random() - 0.5);
+
+            // Create teams (pairs)
+            teams = [];
+            for (let i = 0; i < shuffled.length; i += 2) {
+                if (i + 1 < shuffled.length) {
+                    teams.push([shuffled[i], shuffled[i + 1]]);
+                }
+            }
+
+            // If odd number, add solo
+            if (shuffled.length % 2 === 1) {
+                teams.push([shuffled[shuffled.length - 1]]);
+            }
+
+            // Initialize team scores
+            teams.forEach((team, idx) => {
+                const teamName = team.join(' & ');
+                scores[teamName] = 0;
+            });
+
+            // Round-robin between teams
+            for (let i = 0; i < teams.length; i++) {
+                for (let j = i + 1; j < teams.length; j++) {
+                    const matchId = `${i}-${j}`;
+                    matches.push({
+                        id: matchId,
+                        team1: teams[i],
+                        team2: teams[j],
+                        teamName1: teams[i].join(' & '),
+                        teamName2: teams[j].join(' & '),
+                        winner: null
+                    });
+                }
+            }
+        }
+
+        function generateSingleMatches() {
+            const shuffled = [...players].sort(() => Math.random() - 0.5);
+
+            // Round-robin between individual players
+            for (let i = 0; i < shuffled.length; i++) {
+                for (let j = i + 1; j < shuffled.length; j++) {
+                    const matchId = `${i}-${j}`;
+                    matches.push({
+                        id: matchId,
+                        team1: [shuffled[i]],
+                        team2: [shuffled[j]],
+                        winner: null
+                    });
+
+                    if (!scores[shuffled[i]]) scores[shuffled[i]] = 0;
+                    if (!scores[shuffled[j]]) scores[shuffled[j]] = 0;
+                }
+            }
+        }
+
+        function updateSchedule() {
+            const schedule = document.getElementById('schedule');
+            schedule.innerHTML = matches.map((match, index) => {
+                const name1 = match.team1.join(' & ');
+                const name2 = match.team2.join(' & ');
+                const winner = match.winner;
+                return `
+                <div class="match-box">
+                    <strong>Match ${index + 1}</strong>
+                    <div class="match-vs">
+                        <strong>${name1}</strong>
+                        vs
+                        <strong>${name2}</strong>
+                    </div>
+                    <div class="score-input">
+                        <div class="score-field">
+                            <label>Choose Winner</label>
+                            <select onchange="updateScore('${match.id}', this.value)">
+                                <option value="">-- Select Winner --</option>
+                                <option value="${name1}" ${winner === name1 ? 'selected' : ''}>${name1}</option>
+                                <option value="${name2}" ${winner === name2 ? 'selected' : ''}>${name2}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function updateScore(matchId, winner) {
+            const match = matches.find(m => m.id === matchId);
+
+            if (!winner) {
+                match.winner = null;
+                // Recalculate scores
+                recalculateScores();
+                return;
+            }
+
+            match.winner = winner;
+
+            // Recalculate all scores from scratch
+            recalculateScores();
+            updateLeaderboard();
+        }
+
+        function recalculateScores() {
+            // Reset all scores
+            Object.keys(scores).forEach(team => {
+                scores[team] = 0;
+            });
+
+            // Recalculate from all matches
+            matches.forEach(match => {
+                if (match.winner) {
+                    scores[match.winner] = (scores[match.winner] || 0) + 1; // Count wins
+                }
+            });
+        }
+
+        function updateLeaderboard() {
+            const lb = document.getElementById('leaderboard');
+            const sorted = Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .map(([player, wins], index) => `
+                    <div class="leaderboard-row">
+                        <div class="rank">${index + 1}</div>
+                        <div>${player}</div>
+                        <div class="points">${wins} win${wins !== 1 ? 's' : ''}</div>
+                    </div>
+                `).join('');
+            lb.innerHTML = sorted || '<p style="text-align:center; color:#999;">No scores yet</p>';
+
+            // Show Finals button when all matches are complete
+            const allMatched = matches.every(m => m.winner !== null);
+            if (allMatched && matches.length > 0) {
+                document.getElementById('finalsBtn').style.display = 'block';
+            }
+        }
+
+        function showMessage(msg, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.className = `message ${type}`;
+            messageDiv.textContent = msg;
+            setTimeout(() => {
+                messageDiv.textContent = '';
+                messageDiv.className = '';
+            }, 3000);
+        }
+
+        let finalsData = {
+            top4: [],
+            others: [],
+            winnersFinal: null,
+            losersFinal: null,
+            thirdPlaceMatch: null,
+            tiebreaker2v3: null,
+            finalRankings: []
+        };
+
+        const malayalamCharacters = [
+            'Mayilpeeli Menon 🦚', 'Pandi Pandi 🐽', 'Appu Kuttan 🎪', 'Ramachandran Sir 📚',
+            'Vazhakkapozhayil 🥒', 'Karikku Brothers 🎭', 'Angamaly Diaries 😂', 'Koottayil Thampan 👨',
+            'Malabari Muhammad 🎬', 'Sarvashakthan 🦁'
+        ];
+
+        function getCharacterName(index) {
+            return malayalamCharacters[index % malayalamCharacters.length];
+        }
+
+        function startFinals() {
+            const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+            finalsData.top4 = sorted.slice(0, 4);
+            finalsData.others = sorted.slice(4);
+
+            // Assign character names
+            finalsData.top4.forEach((item, idx) => {
+                item.character = getCharacterName(idx);
+            });
+
+            // Create finals matches - Double Elimination style
+            createWinnersFinal();
+            createLosersFinal();
+
+            document.getElementById('finalsSection').style.display = 'block';
+            document.getElementById('finalsBtn').style.display = 'none';
+            document.getElementById('finalRankingsSection').style.display = 'block';
+
+            showMessage('Finals tournament created! Enter match results.', 'success');
+            viewWinnersFinal();
+        }
+
+        function createWinnersFinal() {
+            const rank1 = finalsData.top4[0];
+            const rank2 = finalsData.top4[1];
+
+            finalsData.winnersFinal = {
+                id: 'wf',
+                team1: rank1[0],
+                team2: rank2[0],
+                char1: rank1.character,
+                char2: rank2.character,
+                winner: null
+            };
+        }
+
+        function createLosersFinal() {
+            const rank3 = finalsData.top4[2];
+            const rank4 = finalsData.top4[3];
+
+            finalsData.losersFinal = {
+                id: 'lf',
+                team1: rank3[0],
+                team2: rank4[0],
+                char1: rank3.character,
+                char2: rank4.character,
+                winner: null
+            };
+        }
+
+        function createThirdPlaceMatch() {
+            if (finalsData.winnersFinal.winner && finalsData.losersFinal.winner) {
+                const loserOfWF = finalsData.winnersFinal.team1 === finalsData.winnersFinal.winner ?
+                                  finalsData.winnersFinal.team2 : finalsData.winnersFinal.team1;
+                const winnerOfLF = finalsData.losersFinal.winner;
+
+                finalsData.thirdPlaceMatch = {
+                    id: '3rd',
+                    team1: loserOfWF,
+                    team2: winnerOfLF,
+                    winner: null
+                };
+            }
+        }
+
+        function viewWinnersFinal() {
+            const content = document.getElementById('finalsContent');
+            const match = finalsData.winnersFinal;
+            content.innerHTML = `
+                <h3 style="color:#667eea; margin-bottom:15px;">👑 Winner's Final (1st Place Match)</h3>
+                <div class="schedule">
+                    <div class="match-box">
+                        <strong>Winner's Final</strong>
+                        <div style="margin: 10px 0; padding: 10px; background: #f0f0f0; border-radius: 5px;">
+                            <div style="text-align: center; margin-bottom: 5px;">
+                                <span style="font-size: 0.9em; color: #666;">Rank 1:</span> <strong>${match.team1}</strong><br>
+                                <span style="font-size: 1.3em; margin-top: 5px;">${match.char1}</span>
+                            </div>
+                        </div>
+                        <div class="match-vs">VS</div>
+                        <div style="margin: 10px 0; padding: 10px; background: #f0f0f0; border-radius: 5px;">
+                            <div style="text-align: center;">
+                                <span style="font-size: 0.9em; color: #666;">Rank 2:</span> <strong>${match.team2}</strong><br>
+                                <span style="font-size: 1.3em; margin-top: 5px;">${match.char2}</span>
+                            </div>
+                        </div>
+                        <div class="score-input">
+                            <div class="score-field">
+                                <label>Choose Winner</label>
+                                <select onchange="updateFinalsScore('${match.id}', this.value)">
+                                    <option value="">-- Select Winner --</option>
+                                    <option value="${match.team1}" ${match.winner === match.team1 ? 'selected' : ''}>${match.team1}</option>
+                                    <option value="${match.team2}" ${match.winner === match.team2 ? 'selected' : ''}>${match.team2}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function viewLosersFinal() {
+            const content = document.getElementById('finalsContent');
+            const match = finalsData.losersFinal;
+            content.innerHTML = `
+                <h3 style="color:#667eea; margin-bottom:15px;">😰 Loser's Final (Consolation Round)</h3>
+                <div class="schedule">
+                    <div class="match-box">
+                        <strong>Loser's Final</strong>
+                        <div style="margin: 10px 0; padding: 10px; background: #fff3e0; border-radius: 5px;">
+                            <div style="text-align: center; margin-bottom: 5px;">
+                                <span style="font-size: 0.9em; color: #666;">Rank 3:</span> <strong>${match.team1}</strong><br>
+                                <span style="font-size: 1.3em; margin-top: 5px;">${match.char1}</span>
+                            </div>
+                        </div>
+                        <div class="match-vs">VS</div>
+                        <div style="margin: 10px 0; padding: 10px; background: #fff3e0; border-radius: 5px;">
+                            <div style="text-align: center;">
+                                <span style="font-size: 0.9em; color: #666;">Rank 4:</span> <strong>${match.team2}</strong><br>
+                                <span style="font-size: 1.3em; margin-top: 5px;">${match.char2}</span>
+                            </div>
+                        </div>
+                        <div class="score-input">
+                            <div class="score-field">
+                                <label>Choose Winner</label>
+                                <select onchange="updateFinalsScore('${match.id}', this.value)">
+                                    <option value="">-- Select Winner --</option>
+                                    <option value="${match.team1}" ${match.winner === match.team1 ? 'selected' : ''}>${match.team1}</option>
+                                    <option value="${match.team2}" ${match.winner === match.team2 ? 'selected' : ''}>${match.team2}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function viewThirdPlaceMatch() {
+            createThirdPlaceMatch();
+
+            if (!finalsData.thirdPlaceMatch) {
+                document.getElementById('finalsContent').innerHTML = `
+                    <div class="message warning">
+                        Complete Winner's Final and Loser's Final first to see 3rd Place Match
+                    </div>
+                `;
+                return;
+            }
+
+            const content = document.getElementById('finalsContent');
+            const match = finalsData.thirdPlaceMatch;
+            content.innerHTML = `
+                <h3 style="color:#667eea; margin-bottom:15px;">🥉 3rd Place Match (Runner-up)</h3>
+                <div class="schedule">
+                    <div class="match-box">
+                        <strong>3rd Place Match</strong>
+                        <div class="match-vs">
+                            <strong>${match.team1}</strong> vs <strong>${match.team2}</strong>
+                        </div>
+                        <div class="score-input">
+                            <div class="score-field">
+                                <label>Choose Winner</label>
+                                <select onchange="updateFinalsScore('${match.id}', this.value)">
+                                    <option value="">-- Select Winner --</option>
+                                    <option value="${match.team1}" ${match.winner === match.team1 ? 'selected' : ''}>${match.team1}</option>
+                                    <option value="${match.team2}" ${match.winner === match.team2 ? 'selected' : ''}>${match.team2}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Show tiebreaker button if match is complete
+            if (match.winner) {
+                document.getElementById('tiebreakBtn').style.display = 'block';
+            }
+        }
+
+        function updateFinalsScore(matchId, winner) {
+            if (matchId === 'wf') {
+                finalsData.winnersFinal.winner = winner || null;
+            } else if (matchId === 'lf') {
+                finalsData.losersFinal.winner = winner || null;
+            } else if (matchId === '3rd') {
+                finalsData.thirdPlaceMatch.winner = winner || null;
+            }
+        }
+
+        function checkForTiebreaker() {
+            // Check if 2nd and 3rd place teams have same points
+            const tempRankings = [];
+
+            // 2nd Place: Winner of 3rd Place Match
+            if (finalsData.thirdPlaceMatch && finalsData.thirdPlaceMatch.winner) {
+                tempRankings.push({
+                    name: finalsData.thirdPlaceMatch.winner,
+                    wins: 1
+                });
+            }
+
+            // 3rd Place: Loser of 3rd Place Match
+            if (finalsData.thirdPlaceMatch && finalsData.thirdPlaceMatch.winner) {
+                const thirdPlace = finalsData.thirdPlaceMatch.team1 === finalsData.thirdPlaceMatch.winner ?
+                                   finalsData.thirdPlaceMatch.team2 : finalsData.thirdPlaceMatch.team1;
+                tempRankings.push({
+                    name: thirdPlace,
+                    wins: 1
+                });
+            }
+
+            // If both have same wins, show tiebreaker option
+            if (tempRankings.length === 2 && tempRankings[0].wins === tempRankings[1].wins) {
+                viewTiebreaker2v3(tempRankings[0].name, tempRankings[1].name);
+            } else {
+                showMessage('No tiebreaker needed - positions already determined', 'info');
+                viewFinalRankings();
+            }
+        }
+
+        function viewTiebreaker2v3(team1, team2) {
+            const content = document.getElementById('finalsContent');
+
+            finalsData.tiebreaker2v3 = {
+                id: 'tie2v3',
+                team1: team1,
+                team2: team2,
+                winner: null
+            };
+
+            content.innerHTML = `
+                <h3 style="color:#ff6b6b; margin-bottom:15px;">⚖️ Tiebreaker Match (2nd vs 3rd Place)</h3>
+                <div class="message warning" style="margin-bottom: 20px;">
+                    Both teams have same wins! Play this match to decide 2nd and 3rd place.
+                </div>
+                <div class="schedule">
+                    <div class="match-box">
+                        <strong>Tiebreaker Match</strong>
+                        <div class="match-vs">
+                            <strong>${team1}</strong> vs <strong>${team2}</strong>
+                        </div>
+                        <div class="score-input">
+                            <div class="score-field">
+                                <label>Choose Winner (becomes 2nd Place)</label>
+                                <select onchange="updateFinalsScore('${finalsData.tiebreaker2v3.id}', this.value)">
+                                    <option value="">-- Select Winner --</option>
+                                    <option value="${team1}" ${finalsData.tiebreaker2v3.winner === team1 ? 'selected' : ''}>${team1}</option>
+                                    <option value="${team2}" ${finalsData.tiebreaker2v3.winner === team2 ? 'selected' : ''}>${team2}</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function viewFinalRankings() {
+            calculateFinalRankings();
+            const content = document.getElementById('finalsContent');
+            const rankings = finalsData.finalRankings;
+
+            content.innerHTML = `
+                <h3 style="color:#667eea; margin-bottom:15px;">🏅 Final Tournament Rankings</h3>
+                <div class="leaderboard" style="margin-bottom:20px;">
+                    ${rankings.map((team, idx) => `
+                        <div class="leaderboard-row">
+                            <div class="rank">${idx + 1}</div>
+                            <div>
+                                <strong>${team.name}</strong><br>
+                                <span style="font-size: 0.9em; color: #667eea; font-weight: bold;">${team.character || ''}</span>
+                            </div>
+                            <div class="points">${team.finalPoints}</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="message success" style="font-size: 1.05em; line-height: 1.8;">
+                    🏆 <strong>1st Place (CHAMPION):</strong> ${rankings[0]?.name} ${rankings[0]?.character}<br>
+                    🥈 <strong>2nd Place (Runner-up):</strong> ${rankings[1]?.name}<br>
+                    🥉 <strong>3rd Place:</strong> ${rankings[2]?.name}<br>
+                    4️⃣ <strong>4th Place (Ultimate Loser):</strong> ${rankings[3]?.name}
+                </div>
+            `;
+
+            document.getElementById('finalRankingsSection').style.display = 'block';
+        }
+
+        function calculateFinalRankings() {
+            finalsData.finalRankings = [];
+
+            // 1st Place: Winner of Winner's Final
+            if (finalsData.winnersFinal.winner) {
+                finalsData.finalRankings.push({
+                    name: finalsData.winnersFinal.winner,
+                    finalPoints: '🏆 CHAMPION',
+                    character: finalsData.winnersFinal.winner === finalsData.winnersFinal.team1 ?
+                               finalsData.winnersFinal.char1 : finalsData.winnersFinal.char2
+                });
+            }
+
+            // 2nd & 3rd Place: Determined by 3rd Place Match or Tiebreaker
+            if (finalsData.thirdPlaceMatch && finalsData.thirdPlaceMatch.winner) {
+                const winner3rd = finalsData.thirdPlaceMatch.winner;
+                const loser3rd = finalsData.thirdPlaceMatch.team1 === finalsData.thirdPlaceMatch.winner ?
+                                 finalsData.thirdPlaceMatch.team2 : finalsData.thirdPlaceMatch.team1;
+
+                // Check if tiebreaker was played
+                if (finalsData.tiebreaker2v3 && finalsData.tiebreaker2v3.winner) {
+                    // Use tiebreaker result
+                    finalsData.finalRankings.push({
+                        name: finalsData.tiebreaker2v3.winner,
+                        finalPoints: '🥈 Runner-up (Tiebreaker Winner)',
+                        character: ''
+                    });
+
+                    const tieLoser = finalsData.tiebreaker2v3.team1 === finalsData.tiebreaker2v3.winner ?
+                                     finalsData.tiebreaker2v3.team2 : finalsData.tiebreaker2v3.team1;
+                    finalsData.finalRankings.push({
+                        name: tieLoser,
+                        finalPoints: '🥉 3rd Place (Tiebreaker Loser)',
+                        character: ''
+                    });
+                } else {
+                    // No tiebreaker, use 3rd place match result
+                    finalsData.finalRankings.push({
+                        name: winner3rd,
+                        finalPoints: '🥈 Runner-up',
+                        character: ''
+                    });
+
+                    finalsData.finalRankings.push({
+                        name: loser3rd,
+                        finalPoints: '🥉 3rd Place',
+                        character: ''
+                    });
+                }
+            }
+
+            // 4th Place (Ultimate Loser): Loser of Loser's Final
+            if (finalsData.losersFinal.winner) {
+                const fourthPlace = finalsData.losersFinal.team1 === finalsData.losersFinal.winner ?
+                                    finalsData.losersFinal.team2 : finalsData.losersFinal.team1;
+                finalsData.finalRankings.push({
+                    name: fourthPlace,
+                    finalPoints: '4️⃣ Ultimate Loser',
+                    character: ''
+                });
+            }
+        }
+    </script>
+</body>
+</html>
